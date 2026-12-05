@@ -157,7 +157,7 @@ uv run taxa serve --host 0.0.0.0     # reachable from your wifi: http://<this-co
 - The page and the terminal never log statement content; the access log is off.
 
 ### Logging
-Logs go to **stderr** (command output stays on stdout) as `<time> <LEVEL> <logger>: <message>`. Set the level with `TAXA_LOG_LEVEL`:
+Logs are printed in the terminal where you run the command (stderr); there is no log file. For `taxa serve` they appear live in that terminal; CLI commands only print warnings and errors unless you raise the level. Format: `<time> <LEVEL> <logger>: <message>`. Set the level with `TAXA_LOG_LEVEL`:
 
 ```sh
 TAXA_LOG_LEVEL=info uv run taxa import statement.csv       # key events: counts per import / categorize / review
