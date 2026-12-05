@@ -1,0 +1,365 @@
+src/taxa/adapters/driven/text_encoding.py
+  s_ff0a046e30a21d::t_597ccfd8e5e798 1-12
+tests/contract/transaction_repository_contract.py
+  s_ff0a046e30a21d::t_d62145f1a0b43e 1-70
+specs/08-architecture.md
+  s_c22d97b83f0aff::t_3041f2595f227a 8
+  s_ff0a046e30a21d::t_09b9e13df5e7ec 15
+  s_ff0a046e30a21d::t_0f12b816765903 1-7,9-14,16-24
+tests/domain/test_money.py
+  s_ff0a046e30a21d::t_112c77d90bdaf3 1-55
+tests/domain/test_transactions_from_raw.py
+  s_ff0a046e30a21d::t_e8f9a71193ff5d 1-39
+tests/adapters/test_pdfplumber_text_extractor.py
+  s_ff0a046e30a21d::t_bdb64f3fc75763 1-57
+tests/architecture/test_architecture.py
+  s_ff0a046e30a21d::t_09b9e13df5e7ec 1-56,61-64,66-132
+  s_ff0a046e30a21d::t_f2b3fbd328b8eb 57-60,65
+  s_c22d97b83f0aff::t_efe0a49547f5b4 133-152
+src/taxa/adapters/driven/export/csv_summary_exporter.py
+  s_ff0a046e30a21d::t_597ccfd8e5e798 19,24,39,41-42,44
+  s_ff0a046e30a21d::t_1e41dfe2e36e00 1-18,20-23,25-38,40,43,45-48
+src/taxa/adapters/driven/parsing/pdf_statement_parser.py
+  s_ff0a046e30a21d::t_e2beacf1e6e1a6 1-30
+src/taxa/application/use_cases/export_summary.py
+  s_ff0a046e30a21d::t_e3a0fa19b785e6 1-18
+specs/03-pdf-parsing.md
+  s_ff0a046e30a21d::t_5695f803c7565d 1-19
+src/taxa/application/categorizer.py
+  s_ff0a046e30a21d::t_a6e45e98d68f17 5,12-17,23,47,55,60-65,69-70,81,84-85,89-96
+  s_ff0a046e30a21d::t_f1066d6c575932 99-101
+  s_ff0a046e30a21d::t_24726ddbdf29f8 1-4,6-11,18-22,24-46,48-54,56-59,66-68,71-80,82-83,86-88,97-98,102-112
+tests/e2e/test_web.py
+  s_c22d97b83f0aff::t_67d232268f0a0f 311,314,318
+  s_c22d97b83f0aff::t_efe0a49547f5b4 317,426
+  s_c22d97b83f0aff::t_92bd17b980170a 1-310,312-313,315-316,319-425,427-449
+src/taxa/adapters/driving/web/jobs.py
+  s_c22d97b83f0aff::t_52c3a5f2b72b41 1-78,80-90
+  s_c22d97b83f0aff::t_453d599e087f4b 79
+tests/e2e/test_cli.py
+  s_ff0a046e30a21d::t_b1e52ac2a812c0 1-12,14-26,31-168
+  s_ff0a046e30a21d::t_5837b69f6c6ca5 13,27-30
+  s_c22d97b83f0aff::t_92bd17b980170a 169-195,197-199
+  s_c22d97b83f0aff::t_efe0a49547f5b4 196
+tests/domain/test_decimal_money.py
+  s_ff0a046e30a21d::t_b1e52ac2a812c0 1-10
+src/taxa/adapters/driving/web/templates/documents.html
+  s_c22d97b83f0aff::t_8aa10f2890da20 1-14
+tests/contract/categorization_repository_contract.py
+  s_ff0a046e30a21d::t_f2b3fbd328b8eb 1-63
+tests/e2e/test_cli_pdf.py
+  s_ff0a046e30a21d::t_887a50bd986453 1-110
+src/taxa/application/review_rows.py
+  s_c22d97b83f0aff::t_65cbb0b9e39ce6 1-49
+tests/domain/test_categorization.py
+  s_ff0a046e30a21d::t_6a978f10ffc080 1-55
+src/taxa/application/use_cases/build_summary.py
+  s_ff0a046e30a21d::t_e3a0fa19b785e6 1-29
+src/taxa/domain/privacy.py
+  s_ff0a046e30a21d::t_24726ddbdf29f8 1-12
+tests/adapters/test_json_categorization_repository.py
+  s_ff0a046e30a21d::t_f2b3fbd328b8eb 1-54
+tests/e2e/test_entrypoint.py
+  s_ff0a046e30a21d::t_dd50d31dfe8aba 1-31
+src/taxa/adapters/driven/parsing/csv_bank_parser.py
+  s_ff0a046e30a21d::t_a4e3c53a73a19e 163
+  s_ff0a046e30a21d::t_068d83315e4e10 1-11,13-25,28-29,37,39-54,56-128,130-162,164-196
+  s_ff0a046e30a21d::t_1e48081212778d 26-27,30-36,38,55
+  s_ff0a046e30a21d::t_597ccfd8e5e798 12,129
+src/taxa/application/use_cases/export_review_sheet.py
+  s_c22d97b83f0aff::t_65cbb0b9e39ce6 5,12,30-35
+  s_ff0a046e30a21d::t_597ccfd8e5e798 1-4,6-11,13-29,36-37
+tests/adapters/test_pdf_statement_parser.py
+  s_ff0a046e30a21d::t_bdb64f3fc75763 1-66
+src/taxa/adapters/driven/system_clock.py
+  s_ff0a046e30a21d::t_42b65e365f792c 1-8
+src/taxa/adapters/driving/web/templates/categorize_status.html
+  s_c22d97b83f0aff::t_8aa10f2890da20 1-12
+.importlinter
+  s_ff0a046e30a21d::t_407d833523a5c2 1-2,4-8,10-27,32-43
+  s_c22d97b83f0aff::t_453d599e087f4b 28-31,44-47
+  s_ff0a046e30a21d::t_5837b69f6c6ca5 9
+  s_ff0a046e30a21d::t_96be0ef6e310d2 3
+src/taxa/adapters/driven/storage/json_repositories.py
+  s_ff0a046e30a21d::t_1e41dfe2e36e00 11
+  s_ff0a046e30a21d::t_92cdcd37156304 1-10,13-71
+  s_ff0a046e30a21d::t_f2b3fbd328b8eb 12,72-123
+tests/application/test_import_statements.py
+  s_ff0a046e30a21d::t_5695f803c7565d 154-192
+  s_ff0a046e30a21d::t_363390419acef4 1-146,148-153
+  s_ff0a046e30a21d::t_e1aecb7dad02ab 147
+tests/contract/document_store_contract.py
+  s_ff0a046e30a21d::t_d62145f1a0b43e 1-8,11-12,14-63
+  s_ff0a046e30a21d::t_5695f803c7565d 9-10,13,64-79
+specs/04-summary-csv.md
+  s_ff0a046e30a21d::t_67746970b3f16e 14-19
+  s_ff0a046e30a21d::t_5d2435fcdaebb8 1-13
+src/taxa/application/use_cases/import_statements.py
+  s_ff0a046e30a21d::t_2403cc32ecaff0 31-33,48-64
+  s_ff0a046e30a21d::t_e3a0fa19b785e6 1-30,34-47,65-71
+src/taxa/adapters/driven/parsing/pdfplumber_text_extractor.py
+  s_ff0a046e30a21d::t_e2beacf1e6e1a6 1-27
+src/taxa/application/use_cases/list_documents.py
+  s_ff0a046e30a21d::t_e3a0fa19b785e6 1-14
+src/taxa/config.py
+  s_ff0a046e30a21d::t_42b65e365f792c 1-10,14-18,22-26
+  s_ff0a046e30a21d::t_61869020ae357c 11-13,19-21,27-35
+tests/adapters/test_llm_transaction_extractor.py
+  s_ff0a046e30a21d::t_bdb64f3fc75763 1-53,62-63,71-76,85-92,97-173,184-225
+  s_ff0a046e30a21d::t_e2beacf1e6e1a6 54-61,64-70,77-84,93-96,174-183
+README.md
+  s_ff0a046e30a21d::t_90a7c8558ad331 1-2,4-7,166-167,169,197-198
+  s_c22d97b83f0aff::t_05654b520a328d 15-16,119-132
+  s_ff0a046e30a21d::t_77a4a35036a416 13,18,48,62-72,155-158
+  s_ff0a046e30a21d::t_54dafaddbfa1db 14,19,26,31,38-42,86-118,162-165
+  s_ff0a046e30a21d::t_6f5d7b29e57f8f 3,8-12,17,20-25,27-30,32-37,43-47,49-61,73-85,133-154,159-161,168,170-196,199-200
+specs/02-bank-csv-parsing.md
+  s_ff0a046e30a21d::t_67746970b3f16e 1-26
+  s_ff0a046e30a21d::t_883870399f76a7 27
+src/taxa/application/ports/driven.py
+  s_ff0a046e30a21d::t_f2b3fbd328b8eb 12-22,68-95
+  s_ff0a046e30a21d::t_2403cc32ecaff0 37-40
+  s_ff0a046e30a21d::t_a206c882e0737c 1-11,23-36,41-67
+tests/domain/test_catalog.py
+  s_ff0a046e30a21d::t_6a91914206699c 1-55
+src/taxa/application/use_cases/review_categorization.py
+  s_ff0a046e30a21d::t_597ccfd8e5e798 1-86
+src/taxa/domain/transaction.py
+  s_ff0a046e30a21d::t_3cbcfd72854bd9 6-7,93-120
+  s_ff0a046e30a21d::t_af4f1b1c787cbc 40-50
+  s_ff0a046e30a21d::t_79ab425730ebdd 1-5,8-39,51-92
+src/taxa/adapters/driving/web/templates/message.html
+  s_c22d97b83f0aff::t_8aa10f2890da20 1
+src/taxa/adapters/driven/llm/lazy_llm.py
+  s_ff0a046e30a21d::t_61869020ae357c 1-23
+pyproject.toml
+  s_ff0a046e30a21d::t_5837b69f6c6ca5 21
+  s_ff0a046e30a21d::t_3a333d06bf1bcc 1-13,18-20,22-61
+  s_c22d97b83f0aff::t_9749ffa96bc85b 14-17
+.github/workflows/ci.yml
+  s_ff0a046e30a21d::t_17e0463926a732 1-16
+src/taxa/domain/money.py
+  s_ff0a046e30a21d::t_7d0d5910d890b2 1-57
+specs/06-categorization.md
+  s_ff0a046e30a21d::t_a5e2779031f4a0 15-20,23-24,26-32,34-38
+  s_ff0a046e30a21d::t_21668b2b739e69 21-22,25,33
+  s_ff0a046e30a21d::t_f1b86300cf4ba4 1-14
+tests/adapters/test_fs_document_store.py
+  s_ff0a046e30a21d::t_65dc467286d34b 1-88
+src/taxa/application/use_cases/import_review_sheet.py
+  s_ff0a046e30a21d::t_597ccfd8e5e798 1-22
+src/taxa/adapters/driven/export/csv_review_sheet.py
+  s_ff0a046e30a21d::t_597ccfd8e5e798 1-116
+Makefile
+  s_c22d97b83f0aff::t_453d599e087f4b 1,24-26
+  s_ff0a046e30a21d::t_442b50d0a89b60 2-23
+specs/09-cli.md
+  s_ff0a046e30a21d::t_b1e52ac2a812c0 1-20
+  s_ff0a046e30a21d::t_a5e2779031f4a0 21-35
+tests/adapters/test_config.py
+  s_ff0a046e30a21d::t_b1e52ac2a812c0 1-2,5-23
+  s_ff0a046e30a21d::t_eeac1582eeb264 49-60
+  s_ff0a046e30a21d::t_e8506f8e67d3ed 24-48,61-64
+  s_ff0a046e30a21d::t_0e766aab4ddd0b 3-4
+src/taxa/adapters/driving/web/app.py
+  s_c22d97b83f0aff::t_6c4dc9fdafc2c1 8,29,34,49-55,196,200,204-213,217-218,239-240,243
+  s_c22d97b83f0aff::t_22f7105f13c4ba 1-7,9-28,30-33,35-48,56-108,110-129,131-195,197-199,201-203,214-216,219-238,241-242,244-284
+  s_c22d97b83f0aff::t_453d599e087f4b 109,130
+LICENSE
+  s_ff0a046e30a21d::t_867d85301b118d 1-21
+src/taxa/main.py
+  s_ff0a046e30a21d::t_5837b69f6c6ca5 1-4,7,9-14,21-23,25-29
+  s_c22d97b83f0aff::t_453d599e087f4b 5-6,8,15-20,24
+src/taxa/domain/errors.py
+  s_ff0a046e30a21d::t_703988096241c9 20-23
+  s_ff0a046e30a21d::t_67746970b3f16e 36-39
+  s_ff0a046e30a21d::t_16cb315c6ea698 28-35
+  s_ff0a046e30a21d::t_62d8b3985f0869 1-19,24-27,40
+  s_ff0a046e30a21d::t_a5e2779031f4a0 41-49
+tests/e2e/test_cli_categorize.py
+  s_ff0a046e30a21d::t_21668b2b739e69 24,29
+  s_ff0a046e30a21d::t_e8506f8e67d3ed 1-23,25-27,31-119,123-168,173-231,234-251
+  s_ff0a046e30a21d::t_eeac1582eeb264 28,30,120-122,169-172
+  s_ff0a046e30a21d::t_0e766aab4ddd0b 232-233
+src/taxa/application/facade.py
+  s_ff0a046e30a21d::t_5837b69f6c6ca5 1-7,10,12,14,17-24
+  s_c22d97b83f0aff::t_65cbb0b9e39ce6 15,28
+  s_ff0a046e30a21d::t_61869020ae357c 8-9,11,13,16,25-27,29-30
+specs/10-ollama-adapter.md
+  s_ff0a046e30a21d::t_a5e2779031f4a0 1-12
+src/taxa/adapters/driven/catalog/yaml_catalog.py
+  s_ff0a046e30a21d::t_295a4dfcbaced1 1-71
+src/taxa/adapters/driving/web/templates/review_row.html
+  s_c22d97b83f0aff::t_8aa10f2890da20 1-25
+src/taxa/bootstrap.py
+  s_ff0a046e30a21d::t_61869020ae357c 5-6,8-9,13-16,19,21-22,24,26,29,32,34-36,38-47,50-52,54-56,66-70,74-80
+  s_ff0a046e30a21d::t_42b65e365f792c 2-4,7,10,12,17,20,23,25,27,30-31,33,37,48-49,53,58,62-65,81
+  s_ff0a046e30a21d::t_887a50bd986453 11,59-61
+  s_c22d97b83f0aff::t_65cbb0b9e39ce6 28,71-73
+  s_ff0a046e30a21d::t_5837b69f6c6ca5 18,57
+  s_ff0a046e30a21d::t_abf1b431b4bd10 1
+src/taxa/adapters/driving/web/templates/base.html
+  s_c22d97b83f0aff::t_8aa10f2890da20 1-23
+src/taxa/application/dto.py
+  s_ff0a046e30a21d::t_188c6485ab9b8a 1-4,6-10,12,14-100
+  s_ff0a046e30a21d::t_f2b3fbd328b8eb 5,101-153,164-190
+  s_ff0a046e30a21d::t_597ccfd8e5e798 11,13,191-195
+  s_c22d97b83f0aff::t_65cbb0b9e39ce6 154-163
+specs/00-overview.md
+  s_c22d97b83f0aff::t_3041f2595f227a 13,18
+  s_ff0a046e30a21d::t_77a4a35036a416 9
+  s_ff0a046e30a21d::t_fb79375e34a184 1-8,10-12,14-17,19-39
+  s_ff0a046e30a21d::t_a80cc0f47d6ced 41-44
+  s_ff0a046e30a21d::t_a5e2779031f4a0 40
+src/taxa/adapters/driven/storage/fs_document_store.py
+  s_ff0a046e30a21d::t_1e41dfe2e36e00 12
+  s_ff0a046e30a21d::t_64330b1e8282cf 25-34
+  s_ff0a046e30a21d::t_7f003b8259b5b2 36
+  s_ff0a046e30a21d::t_2403cc32ecaff0 43-44,46,50-54
+  s_ff0a046e30a21d::t_92cdcd37156304 1-11,13-24,35,37-42,45,47-49,55-115
+specs/01-import-and-archive.md
+  s_ff0a046e30a21d::t_67746970b3f16e 35-45
+  s_ff0a046e30a21d::t_5695f803c7565d 46-52
+  s_ff0a046e30a21d::t_d82c4388fb1d43 1-34
+tests/fakes/memory.py
+  s_ff0a046e30a21d::t_2403cc32ecaff0 62-68
+  s_ff0a046e30a21d::t_f2b3fbd328b8eb 9-19,123-178
+  s_ff0a046e30a21d::t_49b4c2ce764353 1-8,20-61,69-122
+tests/domain/test_privacy.py
+  s_ff0a046e30a21d::t_c180c19d06a8d4 1-24,32-34
+  s_ff0a046e30a21d::t_597ccfd8e5e798 25-31
+src/taxa/adapters/driving/web/uploads.py
+  s_c22d97b83f0aff::t_52c3a5f2b72b41 1-64
+src/taxa/adapters/driving/web/templates/import_result.html
+  s_c22d97b83f0aff::t_2d0137d1969641 3
+  s_c22d97b83f0aff::t_8aa10f2890da20 1-2,4-5
+src/taxa/adapters/driving/cli/app.py
+  s_ff0a046e30a21d::t_eeac1582eeb264 8,22,131-136,172-177
+  s_ff0a046e30a21d::t_887a50bd986453 68-71
+  s_c22d97b83f0aff::t_453d599e087f4b 5,31-52,203-218
+  s_ff0a046e30a21d::t_61869020ae357c 12-18,20,23-27,118-130,137-171,178-202
+  s_ff0a046e30a21d::t_42b65e365f792c 1-4,6-7,9-11,21,28-30,53-57,59,65-67,72-112,115-117,219-220
+  s_ff0a046e30a21d::t_5837b69f6c6ca5 19,58,60-64,113-114
+tests/domain/test_transaction.py
+  s_ff0a046e30a21d::t_2a111265b31d69 1-65
+tests/adapters/test_csv_review_sheet.py
+  s_ff0a046e30a21d::t_c180c19d06a8d4 1-49,53-65,77-78,90-93,99-103,105-108,110-118,124-140,144,160-170,176-184,188-228,232-244
+  s_ff0a046e30a21d::t_597ccfd8e5e798 50-52,66-76,79-89,94-98,104,109,119-120,122-123,141-143,145-159,171-175,185-187,229-231
+  s_ff0a046e30a21d::t_1dd4b2f0786c0b 121
+.python-version
+  s_ff0a046e30a21d::t_817c33cf89acc1 1
+src/taxa/domain/catalog.py
+  s_ff0a046e30a21d::t_2cfc6164fa8809 1-4,6-60,62-66
+  s_ff0a046e30a21d::t_05700710bad82b 5,61
+specs/11-web.md
+  s_c22d97b83f0aff::t_64052fe000c565 1-35
+tests/application/test_categorize.py
+  s_ff0a046e30a21d::t_21668b2b739e69 66,123-124,135-136,214,261,318,431-457
+  s_ff0a046e30a21d::t_a6e45e98d68f17 92-96,194-206,215,217-218
+  s_ff0a046e30a21d::t_24726ddbdf29f8 25-30,43-51,63-65,101,153,216,219,232-236,254-256,313,344-346,393-395
+  s_ff0a046e30a21d::t_a9dcdbbe3ac120 1-24,31-42,52-62,67-91,97-100,102-122,125-134,137-152,154-193,207-213,220-231,237-253,257-260,262-312,314-317,319-343,347-392,396-430
+tests/adapters/test_yaml_catalog_provider.py
+  s_ff0a046e30a21d::t_295a4dfcbaced1 1-95
+tests/adapters/test_ollama_llm.py
+  s_ff0a046e30a21d::t_032815ba21decb 1-113,115-178
+  s_ff0a046e30a21d::t_3e0fdb0ac4d980 114
+src/taxa/adapters/driven/catalog/catalog.yaml
+  s_ff0a046e30a21d::t_295a4dfcbaced1 1-91
+src/taxa/application/use_cases/list_catalog.py
+  s_ff0a046e30a21d::t_597ccfd8e5e798 1-14
+tests/adapters/test_csv_bank_parser.py
+  s_ff0a046e30a21d::t_1e48081212778d 223-236
+  s_ff0a046e30a21d::t_883870399f76a7 214-222,237-240
+  s_ff0a046e30a21d::t_4314da6d6a01f0 1-51,55-116,121-168,170-176,181-213
+  s_ff0a046e30a21d::t_a4e3c53a73a19e 117-120,177-180
+  s_ff0a046e30a21d::t_068d83315e4e10 52-54,169
+tests/fixtures/sparkasse_synthetic.csv
+  s_ff0a046e30a21d::t_b1e52ac2a812c0 1-6
+tests/support/pdfs.py
+  s_ff0a046e30a21d::t_bdb64f3fc75763 1-40
+scripts/check_traceability.py
+  s_ff0a046e30a21d::t_b1e52ac2a812c0 3-4,22-26
+  s_ff0a046e30a21d::t_c81877524ff13a 1-2,5-21,27-50
+tests/contract/test_fakes_satisfy_contracts.py
+  s_ff0a046e30a21d::t_f2b3fbd328b8eb 6-11,14-18,33-37
+  s_ff0a046e30a21d::t_d62145f1a0b43e 1-5,12-13,19-32
+src/taxa/adapters/driving/web/templates/summary.html
+  s_c22d97b83f0aff::t_8aa10f2890da20 1-22
+tests/adapters/test_csv_summary_exporter.py
+  s_ff0a046e30a21d::t_1e41dfe2e36e00 1-102
+src/taxa/application/prompting.py
+  s_ff0a046e30a21d::t_a6e45e98d68f17 16-17,26-28,47-53,55,57,61,64,73,81
+  s_ff0a046e30a21d::t_24726ddbdf29f8 1-15,18-25,29-46,54,56,58-60,62-63,65-72,74-80,82-86
+tests/application/test_summary.py
+  s_ff0a046e30a21d::t_363390419acef4 1-91,93-94
+  s_ff0a046e30a21d::t_e3a0fa19b785e6 92
+src/taxa/adapters/driving/web/static/style.css
+  s_c22d97b83f0aff::t_8aa10f2890da20 1-41
+specs/07-review-loop.md
+  s_c22d97b83f0aff::t_3041f2595f227a 20-23
+  s_ff0a046e30a21d::t_a5e2779031f4a0 1-19,24-31
+src/taxa/adapters/driven/parsing/llm_transaction_extractor.py
+  s_ff0a046e30a21d::t_e2beacf1e6e1a6 1-167
+src/taxa/application/use_cases/list_review_rows.py
+  s_c22d97b83f0aff::t_65cbb0b9e39ce6 1-34
+specs/05-catalog.md
+  s_ff0a046e30a21d::t_a5e2779031f4a0 15-17
+  s_ff0a046e30a21d::t_6e592e5adb92e4 1-14
+tests/adapters/test_json_transaction_repository.py
+  s_ff0a046e30a21d::t_65dc467286d34b 1-72
+src/taxa/adapters/driving/web/templates/review_table.html
+  s_c22d97b83f0aff::t_8aa10f2890da20 1-9
+src/taxa/adapters/driven/llm/ollama_llm.py
+  s_ff0a046e30a21d::t_032815ba21decb 1-85
+tests/application/test_review.py
+  s_c22d97b83f0aff::t_1efb4bc22ed5a2 10,18,306-353
+  s_ff0a046e30a21d::t_597ccfd8e5e798 32-34,37-43,48-54,70-72,77,87-92,147-151,211,216-219,225-228,231,235-239,241-251,263-265,269,276,300
+  s_ff0a046e30a21d::t_f1066d6c575932 266
+  s_ff0a046e30a21d::t_1dd4b2f0786c0b 260
+  s_ff0a046e30a21d::t_c180c19d06a8d4 1-9,11-17,19-31,35-36,44-47,55-69,73-76,78-86,93-146,152-210,212-215,220-224,229-230,232-234,240,252-259,261-262,267-268,270-275,277-299,301-305
+src/taxa/application/use_cases/categorize_transactions.py
+  s_ff0a046e30a21d::t_24726ddbdf29f8 1-89
+.gitignore
+  s_ff0a046e30a21d::t_399f4941f011d8 32-34
+  s_ff0a046e30a21d::t_98397566fd2810 1-31
+src/taxa/adapters/driving/web/templates/index.html
+  s_c22d97b83f0aff::t_8aa10f2890da20 1-19
+tests/application/test_list_documents.py
+  s_ff0a046e30a21d::t_363390419acef4 1-22
+src/taxa/domain/categorization.py
+  s_ff0a046e30a21d::t_004a830cb75f49 1-53
+src/taxa/adapters/driving/web/templates/review.html
+  s_c22d97b83f0aff::t_8aa10f2890da20 1-24
+src/taxa/adapters/driven/private_fs.py
+  s_ff0a046e30a21d::t_e260598c64e29f 1-36
+src/taxa/adapters/driving/web/static/htmx.min.js
+  s_c22d97b83f0aff::t_e340da3cbd83ef 1
+tests/fixtures/credit_card_synthetic.csv
+  s_ff0a046e30a21d::t_c4b1905cf92738 1-5
+uv.lock
+  s_c22d97b83f0aff::t_8e9e2cfda8ed8f 1-1603
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e192c6f7d9ae8bf74923e647296796106c12281d",
+  "prompts": {},
+  "sessions": {
+    "s_c22d97b83f0aff": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fb4cb25c-c64f-4897-b279-e0f88389a37d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "ozzkarademirci <oguz.karademirci@deliveryhero.com>"
+    },
+    "s_ff0a046e30a21d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ef84d3b2-6cbc-4c92-b60a-a8dbe3b29ad6",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "ozzkarademirci <oguz.karademirci@deliveryhero.com>"
+    }
+  }
+}
