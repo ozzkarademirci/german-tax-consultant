@@ -29,6 +29,7 @@ A thin driving adapter (FastAPI + HTMX, server-rendered) so a second person on t
 - AC-11.10 All statement-derived text (payee, reason, file names, messages) is HTML-escaped.
 - AC-11.11 Unexpected domain errors are rendered as their message only; request bodies, statement content and tracebacks are never logged and the access log is disabled.
 - AC-11.12 `taxa serve` binds `127.0.0.1:8000` by default; `--host` and `--port` override; a non-loopback host prints a warning that the page is unauthenticated.
+- AC-11.14 Every request is logged at INFO as `<METHOD> <route template> -> <status> (<ms> ms)`: the route template (for example `/review/{transaction_id}`), never the real path parameters, query string, form data or uploaded content; busy refusals are logged at WARNING.
 - AC-11.13 The web adapter depends only on the facade and DTOs (enforced by import-linter, spec 08) and is wired only in `main.py`.
 
 ## Non-goals

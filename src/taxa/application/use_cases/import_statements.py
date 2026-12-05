@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -9,6 +10,8 @@ from taxa.application.dto import FileOutcome, ImportRequest, ImportResult
 from taxa.application.ports.driven import DocumentStore, StatementParser, TransactionRepository
 from taxa.domain.errors import TaxaError, UnsupportedFormat
 from taxa.domain.transaction import transactions_from_raw
+
+logger = logging.getLogger(__name__)
 
 
 class ImportStatements:
@@ -24,7 +27,15 @@ class ImportStatements:
         self._transactions = transactions
 
     def execute(self, request: ImportRequest) -> ImportResult:
-        return ImportResult(outcomes=[self._import_one(path) for path in request.paths])
+        logger.info("import started: %d file(s)", len(request.paths))
+        result = ImportResult(outcomes=[self._import_one(path) for path in request.paths])
+        logger.info(
+            "import finished: %d new, %d duplicate, %d failed",
+            result.new_transactions,
+            result.duplicate_transactions,
+            result.failed,
+        )
+        return result
 
     def _import_one(self, path: Path) -> FileOutcome:
         try:
@@ -35,10 +46,18 @@ class ImportStatements:
             raw = parser.parse(path)  # parse first: unparseable files are never archived
             archived = self._documents.add(path)
         except TaxaError as exc:
+            logger.warning("import failed (%s file): %s", path.suffix.lower(), type(exc).__name__)
             return FileOutcome(path=path, error=str(exc))
 
         transactions = transactions_from_raw(raw, source_doc_id=archived.document.id)
         new = self._transactions.add_many(transactions)
+        logger.debug(
+            "imported %s file as document %s: %d new, %d duplicate",
+            path.suffix.lower(),
+            archived.document.id[:12],
+            new,
+            len(transactions) - new,
+        )
         return FileOutcome(
             path=path,
             document_id=archived.document.id,
@@ -56,6 +75,7 @@ class ImportStatements:
         stored = sum(1 for tx in self._transactions.find() if tx.source_doc_id == existing.id)
         if stored == 0:
             return None
+        logger.debug("document %s is already archived: skipped parsing", existing.id[:12])
         return FileOutcome(
             path=path,
             document_id=existing.id,

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+
 from taxa.application.categorizer import BatchClassifier, Classification
 from taxa.application.dto import CategorizeRequest, CategorizeResult
 from taxa.application.ports.driven import (
@@ -12,7 +14,10 @@ from taxa.application.ports.driven import (
 )
 from taxa.domain.catalog import NOT_TAX_RELEVANT_ID
 from taxa.domain.categorization import Categorization, Source, Status
+from taxa.domain.errors import TaxaError
 from taxa.domain.transaction import Transaction
+
+logger = logging.getLogger(__name__)
 
 MIN_CONFIDENCE = 0.5
 FAILED_REASON = "Automatische Einordnung fehlgeschlagen - bitte manuell prüfen"
@@ -44,6 +49,7 @@ class CategorizeTransactions:
                 todo.append(tx)
             else:
                 skipped += 1
+        logger.info("categorize started: %d to classify, %d skipped", len(todo), skipped)
         if not todo:
             return CategorizeResult(categorized=0, needs_review=0, skipped=skipped)
 
@@ -51,14 +57,31 @@ class CategorizeTransactions:
         needs_review = 0
         for start in range(0, len(todo), request.batch_size):
             batch = todo[start : start + request.batch_size]
+            try:
+                outcomes = classifier.classify(batch)
+            except TaxaError as exc:
+                logger.error(
+                    "categorize aborted after %d of %d: %s", start, len(todo), type(exc).__name__
+                )
+                raise
+            failed = sum(1 for outcome in outcomes if outcome is None)
+            if failed:
+                logger.warning("%d of %d in this batch could not be classified", failed, len(batch))
             results = [
                 self._to_categorization(tx, outcome)
-                for tx, outcome in zip(batch, classifier.classify(batch), strict=True)
+                for tx, outcome in zip(batch, outcomes, strict=True)
             ]
             self._categorizations.save_many(results)  # progress survives a later failure
             needs_review += sum(1 for c in results if c.status is Status.NEEDS_REVIEW)
+            logger.debug("batch classified: %d/%d", start + len(batch), len(todo))
             if request.on_progress is not None:
                 request.on_progress(start + len(batch), len(todo))
+        logger.info(
+            "categorize finished: %d categorized, %d need review, %d skipped",
+            len(todo),
+            needs_review,
+            skipped,
+        )
         return CategorizeResult(categorized=len(todo), needs_review=needs_review, skipped=skipped)
 
     @staticmethod

@@ -29,3 +29,30 @@ def test_ac09_7_installed_entrypoint_uses_env_data_dir(tmp_path: Path) -> None:
         "Not tax advice" in run(["--help"], data_dir).stdout
         or "not tax advice" in run(["--help"], data_dir).stdout.lower()
     )
+
+
+def test_ac09_15_log_level_env_sends_logs_to_stderr_only(tmp_path: Path) -> None:
+    data_dir = tmp_path / "data"
+    executable = Path(sys.executable).parent / "taxa"
+
+    def run_with(level: str | None) -> subprocess.CompletedProcess[str]:
+        env = {**os.environ, "TAXA_DATA_DIR": str(data_dir)}
+        env.pop("TAXA_LOG_LEVEL", None)
+        if level is not None:
+            env["TAXA_LOG_LEVEL"] = level
+        return subprocess.run(
+            [str(executable), "import", str(FIXTURE)],
+            capture_output=True,
+            text=True,
+            env=env,
+            check=False,
+        )
+
+    quiet = run_with(None)
+    verbose = run_with("info")
+    invalid = run_with("loud")
+
+    assert quiet.returncode == 0 and quiet.stderr == ""
+    assert "import finished: 0 new, 5 duplicate, 0 failed" in verbose.stderr
+    assert "INFO" not in verbose.stdout and "Total:" in verbose.stdout
+    assert invalid.stderr == ""  # unknown level falls back to the CLI default (WARNING)

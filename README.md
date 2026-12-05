@@ -133,6 +133,7 @@ Settings (environment variables):
 | `TAXA_OLLAMA_URL` | `http://localhost:11434` | Ollama endpoint (must be local) |
 | `TAXA_TEXT_MODEL` | `qwen2.5:7b` | Model used for categorization; larger models (e.g. `qwen2.5:14b`) are more accurate |
 | `TAXA_ALLOW_REMOTE_LLM` | off | `1` allows a non-local endpoint (your statements then leave this machine) |
+| `TAXA_LOG_LEVEL` | `WARNING` (CLI), `INFO` (`taxa serve`) | `DEBUG`, `INFO`, `WARNING` or `ERROR`; see [Logging](#logging) |
 
 #### Customize the catalog
 The shipped catalog follows the numbered list of tax-return positions
@@ -154,6 +155,18 @@ uv run taxa serve --host 0.0.0.0     # reachable from your wifi: http://<this-co
 - The data is the same as the CLI's (`TAXA_DATA_DIR`). Ollama stays on this computer; other devices only talk to the web page.
 - One change at a time: while a categorization runs, imports and edits wait ("busy").
 - The page and the terminal never log statement content; the access log is off.
+
+### Logging
+Logs are printed in the terminal where you run the command (stderr); there is no log file. For `taxa serve` they appear live in that terminal; CLI commands only print warnings and errors unless you raise the level. Format: `<time> <LEVEL> <logger>: <message>`. Set the level with `TAXA_LOG_LEVEL`:
+
+```sh
+TAXA_LOG_LEVEL=info uv run taxa import statement.csv       # key events: counts per import / categorize / review
+TAXA_LOG_LEVEL=debug uv run taxa categorize                # + per-batch progress, LLM call timings
+TAXA_LOG_LEVEL=debug uv run taxa serve                     # + one line per web request
+uv run taxa serve 2> taxa.log                              # keep the log in a file
+```
+
+`taxa serve` logs at `INFO` by default, one line per request such as `GET /summary -> 200 (4 ms)`. Logs never contain statement content (payees, amounts, reasons, IBANs, file names, prompts, model answers, transaction ids), not even at `DEBUG`: only counts, durations, status codes and error types.
 
 ### Use a different data directory
 ```sh
