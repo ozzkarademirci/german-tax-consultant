@@ -42,6 +42,30 @@ ollama serve &                 # or start the Ollama app
 ollama pull qwen2.5:7b
 ```
 
+## Quick start
+
+Two ways to run it; both use the same data (`~/.german-tax-consultant`).
+
+**Web page** (easiest, also for other people on your home wifi):
+
+```sh
+ollama serve &                        # skip if the Ollama app is already running (needed for PDFs and categorizing)
+uv run taxa serve                     # this computer only: http://127.0.0.1:8000
+uv run taxa serve --host 0.0.0.0      # from your wifi: http://<this-computer's-ip>:8000 (see "Use it from other devices")
+```
+
+Open the address in a browser: **Import** (upload CSV/PDF) → **Categorize & review** → **Summary** (download CSV). Stop with Ctrl+C. `make serve` is a shortcut for the first variant.
+
+**Terminal:**
+
+```sh
+uv run taxa import ~/Downloads/umsaetze-2025.csv
+uv run taxa categorize --year 2025    # needs Ollama
+uv run taxa summarize --year 2025
+```
+
+`uv run taxa --help` lists all commands.
+
 ## How to
 
 ### Import a bank statement
