@@ -1,0 +1,53 @@
+src/taxa/logging_config.py
+  s_c22d97b83f0aff::t_9646f977f65c62 1-30
+src/taxa/application/use_cases/import_statements.py
+  s_c22d97b83f0aff::t_9646f977f65c62 5,14-15,30-38,49,54-60,78
+specs/09-cli.md
+  s_c22d97b83f0aff::t_9646f977f65c62 36
+specs/11-web.md
+  s_c22d97b83f0aff::t_9646f977f65c62 32
+src/taxa/adapters/driving/web/jobs.py
+  s_c22d97b83f0aff::t_9646f977f65c62 16,62,78,80
+specs/00-overview.md
+  s_c22d97b83f0aff::t_9646f977f65c62 45-48
+src/taxa/application/use_cases/categorize_transactions.py
+  s_c22d97b83f0aff::t_9646f977f65c62 5-6,17,20-21,52,60-69,72,76,79-84
+src/taxa/application/use_cases/review_categorization.py
+  s_c22d97b83f0aff::t_9646f977f65c62 5,16-17,63-68
+src/taxa/config.py
+  s_c22d97b83f0aff::t_9646f977f65c62 22,36
+src/taxa/main.py
+  s_c22d97b83f0aff::t_2fa095fe405ea8 1,5-6,13-15,20,23-25,27-35
+tests/adapters/test_logging_config.py
+  s_c22d97b83f0aff::t_65106637e9f781 1-65
+tests/e2e/test_logging.py
+  s_c22d97b83f0aff::t_65106637e9f781 1-5,7-10,13-109,111-117,119-180,182-201,203-209
+  s_c22d97b83f0aff::t_cbcd12f71c86bb 6,11-12,110,118,181,202
+tests/e2e/test_entrypoint.py
+  s_c22d97b83f0aff::t_d3ef0f8d512f7e 32-58
+src/taxa/adapters/driving/web/app.py
+  s_c22d97b83f0aff::t_2fa095fe405ea8 8
+  s_c22d97b83f0aff::t_317eca0651a806 40,102,109,111,114-123
+src/taxa/adapters/driven/llm/ollama_llm.py
+  s_c22d97b83f0aff::t_9646f977f65c62 7-8,16-17,28-31,55,68,72,77,82-88,90,93,103,106
+tests/adapters/test_ollama_llm.py
+  s_c22d97b83f0aff::t_65106637e9f781 4,180-218
+README.md
+  s_c22d97b83f0aff::t_73dd8a4debf5b0 136,159-170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "dcd14626df5426ccfa65073fa2dffbb277921bbb",
+  "prompts": {},
+  "sessions": {
+    "s_c22d97b83f0aff": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fb4cb25c-c64f-4897-b279-e0f88389a37d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "ozzkarademirci <59883691+ozzkarademirci@users.noreply.github.com>"
+    }
+  }
+}
