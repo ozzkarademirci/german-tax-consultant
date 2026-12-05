@@ -1,0 +1,12 @@
+<div id="categorize-status" {% if status.state == "running" %}
+     hx-get="/categorize/status" hx-trigger="every 1s" hx-swap="outerHTML"{% endif %}>
+  {% if status.state == "running" %}
+    <p><progress max="{{ status.total or 1 }}" value="{{ status.done }}"></progress>
+      Classifying {{ status.done }}/{{ status.total }} ...</p>
+  {% elif status.state == "finished" %}
+    <p class="ok">Done: {{ status.categorized }} categorized
+      ({{ status.needs_review }} need review, {{ status.skipped }} skipped).</p>
+  {% elif status.state == "failed" %}
+    <p class="bad">Categorization failed: {{ status.error }}</p>
+  {% endif %}
+</div>

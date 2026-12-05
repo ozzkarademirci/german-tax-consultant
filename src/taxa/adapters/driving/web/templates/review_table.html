@@ -1,0 +1,9 @@
+{% if rows %}
+<div class="table-wrap"><table>
+  <tr><th>Date</th><th>Payee</th><th>Reason</th><th class="num">Amount</th>
+      <th>Category</th><th>Status</th></tr>
+  {% for row in rows %}{% include "review_row.html" %}{% endfor %}
+</table></div>
+{% else %}
+<p class="muted">No payments yet. Import a statement first.</p>
+{% endif %}

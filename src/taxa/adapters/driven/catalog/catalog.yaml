@@ -1,0 +1,91 @@
+# Tax-return catalog (Steuererklärung). Edit freely; a copy named catalog.yaml in the data
+# directory (~/.german-tax-consultant/catalog.yaml) overrides this file.
+#
+# Fields: id, name, section, payment_relevant (can a bank payment belong here?),
+#         direction (expense | income | either), hint (German keywords for the LLM prompt).
+# Entries that are headings or documents/declarations are kept with payment_relevant: false.
+# Id 0 "Nicht steuerrelevant" is added automatically.
+categories:
+  # --- 2. Versicherungen -------------------------------------------------------------
+  - {id: 2,  name: Versicherungen, section: Versicherungen, payment_relevant: false, direction: either}
+  - {id: 13, name: Krankenversicherung, section: Versicherungen, payment_relevant: true, direction: expense,
+     hint: "Krankenkasse, Pflegeversicherung, TK, AOK, Barmer, DAK, IKK, private Krankenversicherung, Zusatzbeitrag"}
+  - {id: 14, name: Freiwillige Renten-/Höherversicherung, section: Versicherungen, payment_relevant: true, direction: expense,
+     hint: "freiwillige Beiträge Rentenversicherung, Höherversicherung, Deutsche Rentenversicherung"}
+  - {id: 15, name: Kapitallebensversicherung (nach 31.12.2004), section: Versicherungen, payment_relevant: true, direction: expense,
+     hint: "Kapitallebensversicherung, Lebensversicherung Beitrag"}
+  - {id: 16, name: Unfallversicherung, section: Versicherungen, payment_relevant: true, direction: expense,
+     hint: "Unfallversicherung, private Unfallversicherung"}
+  - {id: 17, name: Privathaftpflicht, section: Versicherungen, payment_relevant: true, direction: expense,
+     hint: "Privathaftpflicht, Haftpflichtversicherung, Haftpflicht"}
+  - {id: 18, name: KFZ-Haftpflicht, section: Versicherungen, payment_relevant: true, direction: expense,
+     hint: "KFZ-Versicherung, Autoversicherung, Kfz-Haftpflicht, Teilkasko, Vollkasko, HUK, Allianz Kfz"}
+  - {id: 19, name: Risiko-Lebensversicherung, section: Versicherungen, payment_relevant: true, direction: expense,
+     hint: "Risikolebensversicherung, Risiko-Lebensversicherung"}
+  - {id: 20, name: Lebensversicherung mit Kapitalwahlrecht (vor 01.01.2005), section: Versicherungen, payment_relevant: true, direction: expense,
+     hint: "Lebensversicherung Kapitalwahlrecht, Altvertrag vor 2005"}
+  - {id: 21, name: Sonstige Versicherungen, section: Versicherungen, payment_relevant: true, direction: expense,
+     hint: "Berufsunfähigkeitsversicherung, Rechtsschutz, Hausrat, Arbeitslosenversicherung, sonstige Versicherung"}
+  - {id: 22, name: "Kirchensteuer: Erstattung / Nachzahlung", section: Versicherungen, payment_relevant: true, direction: either,
+     hint: "Kirchensteuer, Finanzamt Kirchensteuer, Erstattung Kirchensteuer"}
+  - {id: 23, name: Spenden, section: Versicherungen, payment_relevant: true, direction: expense,
+     hint: "Spende, Spenden, gemeinnützig, Hilfswerk, UNICEF, Rotes Kreuz, Ärzte ohne Grenzen, Spendenquittung"}
+  - {id: 24, name: Beiträge an politische Parteien, section: Versicherungen, payment_relevant: true, direction: expense,
+     hint: "Mitgliedsbeitrag Partei, SPD, CDU, Grüne, FDP, Die Linke, Parteispende"}
+  - {id: 25, name: "Behinderung: Nachweis (Beigefügt / hat vorgelegen)", section: Versicherungen, payment_relevant: false, direction: either}
+  - {id: 26, name: "Krankheitskosten: Arztkosten, Kurkosten, Apothekenkosten, Brille, Zahnersatz, Fahrtkosten", section: Versicherungen, payment_relevant: true, direction: expense,
+     hint: "Arzt, Zahnarzt, Apotheke, Brille, Optiker, Zahnersatz, Physiotherapie, Krankenhaus, Kur, Rezept, Zuzahlung"}
+  # --- 3. Kinder ----------------------------------------------------------------------
+  - {id: 3,  name: Kinder, section: Kinder, payment_relevant: false, direction: either}
+  - {id: 27, name: Kinder (Ident-Nr.), section: Kinder, payment_relevant: false, direction: either}
+  # --- 4. Anlagen ---------------------------------------------------------------------
+  - {id: 4,  name: Anlagen, section: Anlagen, payment_relevant: false, direction: either}
+  - {id: 28, name: Lohnsteuerbescheinigung, section: Anlagen, payment_relevant: false, direction: either}
+  - {id: 29, name: "Lohnersatzleistungen (ALG, Krankengeld, Mutterschutzgeld, KUG)", section: Anlagen, payment_relevant: true, direction: income,
+     hint: "Arbeitslosengeld, Agentur für Arbeit, Krankengeld, Mutterschutzgeld, Kurzarbeitergeld, Elterngeld"}
+  - {id: 30, name: "Nichtbeschäftigungszeiten: Grund", section: Anlagen, payment_relevant: false, direction: either}
+  - {id: 31, name: Werbungskosten, section: Anlagen, payment_relevant: true, direction: expense,
+     hint: "Arbeitsmittel, Laptop, Bürobedarf, Homeoffice, Fortbildung, Bewerbungskosten, Telefon, Internet (beruflich)"}
+  - {id: 32, name: KFZ-Kennzeichen, section: Anlagen, payment_relevant: false, direction: either}
+  - {id: 33, name: Fahrten (BVG Mann und Frau), section: Anlagen, payment_relevant: true, direction: expense,
+     hint: "BVG, Berliner Verkehrsbetriebe, S-Bahn, Deutsche Bahn, Jobticket, Monatskarte, Fahrkarte, Tankstelle, Pendeln"}
+  - {id: 34, name: Gewerkschaftsbeiträge, section: Anlagen, payment_relevant: true, direction: expense,
+     hint: "Gewerkschaft, ver.di, IG Metall, GEW, Mitgliedsbeitrag Gewerkschaft, Berufsverband"}
+  - {id: 35, name: Fachliteratur/Berufsbekleidung, section: Anlagen, payment_relevant: true, direction: expense,
+     hint: "Fachbuch, Fachliteratur, Zeitschrift Abo beruflich, Berufsbekleidung, Arbeitskleidung, Arbeitsschuhe"}
+  - {id: 36, name: Kontoführung, section: Anlagen, payment_relevant: true, direction: expense,
+     hint: "Kontoführungsgebühr, Kontoführung, Kontogebühr, Girokonto Entgelt"}
+  - {id: 37, name: Arbeitszimmer, section: Anlagen, payment_relevant: true, direction: expense,
+     hint: "Arbeitszimmer, Homeoffice Miete anteilig, häusliches Arbeitszimmer"}
+  - {id: 38, name: Dienstreisen / Einsatzwechseltätigkeit, section: Anlagen, payment_relevant: true, direction: expense,
+     hint: "Dienstreise, Hotel, Übernachtung, Flug, Bahn Dienstreise, Geschäftsreise, Einsatzwechsel"}
+  - {id: 39, name: Steuerberater, section: Anlagen, payment_relevant: true, direction: expense,
+     hint: "Steuerberater, Steuerberatung, Lohnsteuerhilfeverein, Steuersoftware, WISO, Taxfix, Elster Hilfe, Honorar Steuer"}
+  - {id: 40, name: Verpflegungsmehraufwand, section: Anlagen, payment_relevant: true, direction: expense,
+     hint: "Verpflegung Dienstreise, Verpflegungspauschale, Essen auf Geschäftsreise"}
+  - {id: 41, name: Anlage KAP, section: Anlagen, payment_relevant: false, direction: either}
+  - {id: 42, name: Jahressteuerbescheinigung, section: Anlagen, payment_relevant: false, direction: either}
+  - {id: 43, name: Freistellungsauftrag, section: Anlagen, payment_relevant: false, direction: either}
+  - {id: 44, name: Anlage V (neue Immobilie), section: Anlagen, payment_relevant: false, direction: either}
+  - {id: 45, name: Mieteinnahmen (Kalt / NK), section: Anlagen, payment_relevant: true, direction: income,
+     hint: "Miete Eingang, Mieteinnahme, Kaltmiete, Nebenkosten Mieter, Mietzahlung erhalten"}
+  - {id: 46, name: Selbständige oder gewerbliche Einkünfte (GbR & Freiberuflichkeit), section: Anlagen, payment_relevant: true, direction: either,
+     hint: "Rechnung, Honorar, Freiberufler, Gewerbe, GbR, Betriebsausgabe, Kundenzahlung"}
+  - {id: 47, name: Veräußerungsgeschäfte von Gegenständen des täglichen Gebrauchs innerhalb eines Jahres (z.B. PKW etc.), section: Anlagen, payment_relevant: true, direction: income,
+     hint: "Verkauf PKW, Fahrzeugverkauf, Verkauf Gebrauchtgegenstand, Kleinanzeigen Verkauf"}
+  - {id: 48, name: Ebay-Handel (nachhaltig mit Einnahmeerzielungsabsicht), section: Anlagen, payment_relevant: true, direction: income,
+     hint: "eBay, Ebay Kleinanzeigen, Kleinanzeigen, PayPal Verkauf, Vinted, Verkaufserlös"}
+  - {id: 49, name: Rentenbezüge, section: Anlagen, payment_relevant: true, direction: income,
+     hint: "Rente, Deutsche Rentenversicherung Bund, Rentenzahlung, Betriebsrente, Pensionskasse"}
+  - {id: 50, name: Rentenbescheid / Rentenanpassungsbescheid, section: Anlagen, payment_relevant: false, direction: either}
+  - {id: 51, name: Sonstige Einkünfte, section: Anlagen, payment_relevant: true, direction: income,
+     hint: "sonstige Einkünfte, Leistungen, Provision, Nebeneinkunft"}
+  - {id: 52, name: Versorgungsleistungen lt. Versorgungsvertrag, section: Anlagen, payment_relevant: true, direction: expense,
+     hint: "Versorgungsvertrag, Versorgungsleistung, Übergabevertrag, lebenslange Versorgung"}
+  - {id: 53, name: Unterhaltsleistungen, section: Anlagen, payment_relevant: true, direction: expense,
+     hint: "Unterhalt, Kindesunterhalt, Ehegattenunterhalt, Unterhaltszahlung"}
+  # --- Bestätigung --------------------------------------------------------------------
+  - {id: 54, name: Bestätigung, section: Bestätigung, payment_relevant: false, direction: either}
+  - {id: 55, name: Hiermit bestätige ich die Richtigkeit und Vollständigkeit der oben gemachten Angaben!, section: Bestätigung, payment_relevant: false, direction: either}
+  - {id: 56, name: "Datum", section: Bestätigung, payment_relevant: false, direction: either}
+  - {id: 57, name: Unterschrift, section: Bestätigung, payment_relevant: false, direction: either}

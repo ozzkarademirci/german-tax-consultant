@@ -1,0 +1,47 @@
+[importlinter]
+root_package = taxa
+include_external_packages = True
+
+[importlinter:contract:layers]
+name = Hexagonal dependency rule (adapters -> application -> domain)
+type = layers
+layers =
+    taxa.main
+    taxa.bootstrap
+    taxa.adapters
+    taxa.application
+    taxa.domain
+
+[importlinter:contract:domain-pure]
+name = Domain has no third-party or outer-layer imports
+type = forbidden
+source_modules =
+    taxa.domain
+forbidden_modules =
+    taxa.application
+    taxa.adapters
+    pydantic
+    httpx
+    typer
+    yaml
+    pdfplumber
+    fastapi
+    starlette
+    uvicorn
+    jinja2
+
+[importlinter:contract:application-no-adapters]
+name = Application never imports concrete adapters or I/O libraries
+type = forbidden
+source_modules =
+    taxa.application
+forbidden_modules =
+    taxa.adapters
+    httpx
+    typer
+    pdfplumber
+    yaml
+    fastapi
+    starlette
+    uvicorn
+    jinja2

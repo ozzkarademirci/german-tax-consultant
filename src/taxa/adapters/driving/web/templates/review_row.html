@@ -1,0 +1,25 @@
+<tr id="row-{{ row.transaction_id }}">
+  <td>{{ row.booking_date | day }}</td>
+  <td>{{ row.payee }}</td>
+  <td>{{ row.reason }}{% if row.llm_reason %}<br><span class="muted">LLM: {{ row.llm_reason }}</span>{% endif %}</td>
+  <td class="num">{{ row.amount | amount }}</td>
+  <td>
+    <form hx-post="/review/{{ row.transaction_id }}" hx-trigger="change"
+          hx-target="#row-{{ row.transaction_id }}" hx-swap="outerHTML" class="row">
+      <select name="category_id">
+        {% if row.category_id is none %}<option value="" selected>- choose -</option>{% endif %}
+        {% for category in categories %}
+        <option value="{{ category.id }}" {{ 'selected' if category.id == row.category_id }}>
+          {{ category.id }} {{ category.name }}</option>
+        {% endfor %}
+      </select>
+      <button type="button" class="secondary" hx-post="/review/{{ row.transaction_id }}"
+              hx-vals='{"confirm": "1"}' hx-target="#row-{{ row.transaction_id }}"
+              hx-swap="outerHTML" hx-trigger="click">Confirm</button>
+    </form>
+  </td>
+  <td><span class="pill {{ row.status }}">{{ row.status }}</span>
+    {% if row.confidence is not none %}<span class="muted">{{ (row.confidence * 100) | round | int }}%</span>{% endif %}
+    {% if error %}<br><span class="bad">{{ error }}</span>{% endif %}
+  </td>
+</tr>

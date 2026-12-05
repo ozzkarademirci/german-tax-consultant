@@ -1,0 +1,14 @@
+{% if documents %}
+<div class="table-wrap"><table>
+  <tr><th>Imported</th><th>Name</th><th class="num">Size</th></tr>
+  {% for doc in documents %}
+  <tr>
+    <td>{{ doc.imported_at.strftime("%Y-%m-%d %H:%M") }}</td>
+    <td>{{ doc.name }}</td>
+    <td class="num">{{ doc.size }} B</td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% else %}
+<p class="muted">No documents yet. Upload a bank statement CSV or a text PDF above.</p>
+{% endif %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Summary</h2>
+  <form method="get" action="/summary" class="row">
+    <label>Year <input type="number" name="year" placeholder="all" value="{{ year or '' }}"></label>
+    <button type="submit" class="secondary">Filter</button>
+    <a class="button" href="/summary.csv{{ '?year=%d' % year if year }}">Download CSV</a>
+  </form>
+  {% if rows %}
+  <div class="table-wrap"><table>
+    <tr><th>Date</th><th>Payee</th><th>Reason</th><th class="num">Amount</th><th>Source</th></tr>
+    {% for row in rows %}
+    <tr><td>{{ row.booking_date | day }}</td><td>{{ row.payee }}</td><td>{{ row.reason }}</td>
+        <td class="num">{{ row.amount | amount }} {{ row.currency }}</td><td>{{ row.source }}</td></tr>
+    {% endfor %}
+  </table></div>
+  {% else %}
+  <p class="muted">No payments yet. Import a statement first.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Categorize</h2>
+  <p class="muted">The local LLM proposes a category per payment. Rows you confirmed or edited are never changed.</p>
+  <form hx-post="/categorize" hx-target="#categorize-status" hx-swap="outerHTML" class="row">
+    <label>Year <input type="number" name="year" size="6" placeholder="all" value="{{ year or '' }}"></label>
+    <label><input type="checkbox" name="recategorize" value="1"> also re-classify "proposed"</label>
+    <button type="submit">Categorize</button>
+  </form>
+  {% include "categorize_status.html" %}
+</section>
+<section class="card">
+  <h2>Review</h2>
+  <form method="get" action="/review" class="row">
+    <label>Year <input id="year" type="number" name="year" placeholder="all" value="{{ year or '' }}"></label>
+    <button type="submit" class="secondary">Filter</button>
+  </form>
+  <div id="review-table" hx-get="/review/table" hx-trigger="taxa-refresh from:body"
+       hx-include="#year">
+    {% include "review_table.html" %}
+  </div>
+</section>
+{% endblock %}

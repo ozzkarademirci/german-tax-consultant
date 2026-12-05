@@ -1,0 +1,5 @@
+<ul>
+  {% for line in lines %}
+  <li class="{{ 'ok' if line.ok else 'bad' }}">{{ 'OK' if line.ok else 'FAILED' }} - {{ line.name }}: {{ line.message }}</li>
+  {% endfor %}
+</ul>

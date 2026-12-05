@@ -1,0 +1,5 @@
+"Umsatz getätigt von";"Belegdatum";"Buchungsdatum";"Originalbetrag";"Originalwährung";"Umrechnungskurs";"Buchungsbetrag";"Buchungswährung";"Transaktionsbeschreibung";"Transaktionsbeschreibung Zusatz";"Buchungsreferenz";"Gebührenschlüssel";"Länderkennzeichen";"BAR-Entgelt+Buchungsreferenz";"AEE+Buchungsreferenz";"Abrechnungskennzeichen"
+"1234 **** **** 5678";"02.01.25";"03.01.25";"-19,99";"EUR";"1,00";"-19,99";"EUR";"EXAMPLE *STREAMING 0800000";"19,99 EUR, Kurs 1,000000";"10000000000000000001";"0001";"";"";"";"0001"
+"1234 **** **** 5678";"10.01.25";"12.01.25";"-20,00";"USD";"1,08";"-18,52";"EUR";"SHOP *EXAMPLE CITY";"20,00 USD, Kurs 1,080000";"10000000000000000002";"0002";"US";"";"";"0001"
+"1234 **** **** 5678";"15.01.25";"16.01.25";"5,00";"";"1,00";"5,00";"EUR";"ERSTATTUNG BEISPIELSHOP";"";"10000000000000000003";"0003";"";"";"";"0001"
+"1234 **** **** 5678";"20.01.25";"21.01.25";"-1.234,56";"EUR";"1,00";"-1.234,56";"EUR";"BEISPIEL REISEN GMBH";"Flug Berlin";"10000000000000000004";"0004";"DE";"";"";"0001"

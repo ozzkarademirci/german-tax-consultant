@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Import statements</h2>
+  <form hx-post="/import" hx-encoding="multipart/form-data" hx-target="#import-result"
+        hx-disabled-elt="find button" class="row">
+    <input type="file" name="files" multiple required accept=".csv,.pdf">
+    <button type="submit">Import</button>
+    <span class="spinner muted">Importing... PDFs use the local LLM and can take a while.</span>
+  </form>
+  <div id="import-result"></div>
+</section>
+<section class="card">
+  <h2>Archived documents</h2>
+  <div hx-get="/documents" hx-trigger="taxa-documents from:body" hx-swap="innerHTML">
+    {% include "documents.html" %}
+  </div>
+</section>
+{% endblock %}
