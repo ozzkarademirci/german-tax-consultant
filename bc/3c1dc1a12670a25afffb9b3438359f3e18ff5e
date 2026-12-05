@@ -1,0 +1,19 @@
+README.md
+  s_c22d97b83f0aff::t_3da9bd3e343871 160
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bc3c1dc1a12670a25afffb9b3438359f3e18ff5e",
+  "prompts": {},
+  "sessions": {
+    "s_c22d97b83f0aff": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fb4cb25c-c64f-4897-b279-e0f88389a37d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "ozzkarademirci <59883691+ozzkarademirci@users.noreply.github.com>"
+    }
+  }
+}
