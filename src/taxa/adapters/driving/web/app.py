@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import shutil
 import tempfile
+import time
 from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass
 from datetime import date
@@ -36,7 +37,7 @@ from taxa.domain.errors import TaxaError
 
 HERE = Path(__file__).parent
 BUSY = "Another change is in progress (for example categorization). Try again in a moment."
-log = logging.getLogger("taxa.web")
+log = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True, slots=True)
@@ -98,17 +99,28 @@ def create_web_app(
         return templates.TemplateResponse(request, name, context, status_code=status_code)
 
     def busy(request: Request) -> HTMLResponse:
+        log.warning("write refused: another change is in progress")
         return render(request, "message.html", 409, message=BUSY, ok=False)
 
     @app.middleware("http")
     async def no_leaks(
         request: Request, call_next: Callable[[Request], Awaitable[Response]]
     ) -> Response:
+        started = time.perf_counter()
         try:
-            return await call_next(request)
+            response = await call_next(request)
         except Exception as error:
             log.error("request failed: %s", type(error).__name__)
-            return render(request, "message.html", 500, message="Unexpected error.", ok=False)
+            response = render(request, "message.html", 500, message="Unexpected error.", ok=False)
+        route = getattr(request.scope.get("route"), "path", "(unmatched)")  # template, no ids
+        log.info(
+            "%s %s -> %d (%d ms)",
+            request.method,
+            route,
+            response.status_code,
+            round((time.perf_counter() - started) * 1000),
+        )
+        return response
 
     @app.exception_handler(TaxaError)
     async def taxa_error(request: Request, error: TaxaError) -> HTMLResponse:

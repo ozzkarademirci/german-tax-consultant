@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from dataclasses import replace
 
 from taxa.application.dto import ReviewRequest, ReviewResult, RowEdit
@@ -11,6 +12,8 @@ from taxa.application.ports.driven import (
     TransactionRepository,
 )
 from taxa.domain.categorization import Categorization, Source, Status
+
+logger = logging.getLogger(__name__)
 
 MANUAL_REASON = "Manuell zugewiesen"
 EDITED_REASON = "Manuell geändert"
@@ -57,6 +60,12 @@ class ReviewCategorization:
                 changed[edit.transaction_id] = outcome
 
         self._categorizations.save_many(list(changed.values()))
+        logger.info(
+            "review applied: %d updated, %d unchanged, %d error(s)",
+            len(changed),
+            unchanged,
+            len(errors),
+        )
         return ReviewResult(updated=len(changed), unchanged=unchanged, errors=errors)
 
     @staticmethod

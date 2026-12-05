@@ -13,7 +13,7 @@ from taxa.domain.errors import TaxaError
 
 Spawner = Callable[[Callable[[], None]], None]
 Progress = Callable[[int, int], None]
-log = logging.getLogger("taxa.web")
+log = logging.getLogger(__name__)
 
 
 def spawn_thread(work: Callable[[], None]) -> None:
@@ -59,6 +59,7 @@ class CategorizeJob:
         if not self._gate.try_acquire():
             return False
         self._status = JobStatus(state="running")
+        log.info("categorize job started")
 
         def progress(done: int, total: int) -> None:
             self._status = JobStatus(state="running", done=done, total=total)
@@ -74,7 +75,9 @@ class CategorizeJob:
                     needs_review=result.needs_review,
                     skipped=result.skipped,
                 )
+                log.info("categorize job finished")
             except TaxaError as error:
+                log.warning("categorize job failed: %s", type(error).__name__)
                 self._status = JobStatus(state="failed", error=str(error))
             except Exception as error:
                 log.error("categorize failed: %s", type(error).__name__)

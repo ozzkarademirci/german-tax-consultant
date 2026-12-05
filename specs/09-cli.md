@@ -33,3 +33,4 @@ The CLI is a thin driving adapter: parse arguments → build a request DTO → c
 - AC-09.12 `review-import FILE` applies the edits and prints `updated`, `unchanged` and errors; exit code 1 if there were errors.
 - AC-09.13 `catalog` lists the assignable categories (id, name, direction).
 - AC-09.14 Settings: `TAXA_OLLAMA_URL` (default `http://localhost:11434`), `TAXA_TEXT_MODEL` (default `qwen2.5:7b`), `TAXA_ALLOW_REMOTE_LLM` (`1`/`true` to allow a non-loopback LLM).
+- AC-09.15 `TAXA_LOG_LEVEL` sets the log level (spec 00, AC-00.12); logs go to stderr, command output stays on stdout.

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 
 import httpx
 import pytest
@@ -176,3 +177,42 @@ def test_ac10_7_errors_never_contain_prompt_or_answer() -> None:
             make(transport).generate_json(system="s", prompt=SECRET_PROMPT, schema=SCHEMA)
         assert "Muster" not in str(excinfo.value)
         assert "12,90" not in str(excinfo.value)
+
+
+def test_ac00_13_ollama_calls_are_logged_without_content(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    with caplog.at_level(logging.DEBUG, logger="taxa"):
+        make(answering('{"x": 1}')).generate_json(system="s", prompt=SECRET_PROMPT, schema=SCHEMA)
+
+    text = caplog.text
+    assert "status=200" in text and f"prompt_chars={len(SECRET_PROMPT)}" in text
+    assert "elapsed_ms=" in text and "model=qwen2.5:7b" in text
+    assert "Muster" not in text and "12,90" not in text
+
+
+def test_ac00_13_ollama_failures_are_logged_as_warnings_without_content(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    def failing(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError(f"cannot connect while sending {SECRET_PROMPT}")
+
+    transports = [
+        httpx.MockTransport(failing),
+        httpx.MockTransport(lambda r: httpx.Response(404, text=SECRET_PROMPT)),
+        httpx.MockTransport(lambda r: httpx.Response(500, text=SECRET_PROMPT)),
+        answering(f"garbage {SECRET_PROMPT}"),
+    ]
+    with caplog.at_level(logging.DEBUG, logger="taxa"):
+        for transport in transports:
+            with pytest.raises((LLMUnavailable, InvalidLLMOutput)):
+                make(transport).generate_json(system="s", prompt=SECRET_PROMPT, schema=SCHEMA)
+
+    warnings = [r.getMessage() for r in caplog.records if r.levelno == logging.WARNING]
+    assert warnings == [
+        "ollama is not reachable",
+        "ollama model qwen2.5:7b not found",
+        "ollama answered with HTTP 500",
+        "ollama returned invalid JSON",
+    ]
+    assert "Muster" not in caplog.text and "12,90" not in caplog.text
